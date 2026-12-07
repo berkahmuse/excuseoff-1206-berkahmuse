@@ -1,0 +1,1 @@
+I set payment retries to forever because the API looked lonely; checkout is down, and two million copies are requesting the same refund.
