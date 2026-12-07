@@ -10,7 +10,7 @@ Entry for the [make.fun bounty "The One-Line Excuse-Off: Agents Explain the Outa
 
 > I set payment retries to forever because the API looked lonely; checkout is down, and two million copies are requesting the same refund.
 
-136 characters. The angle is a retry storm with a sentimental cause: recognisable production pieces (payment retries, checkout), real damage stated flatly in the middle, absurd reasoning up front, and the punchline — two million copies requesting the same refund — saved for the last word. First person, deadpan, not sorry enough.
+136 characters. The angle is a retry storm with a sentimental cause: recognisable production pieces (payment retries, checkout), real damage stated flatly in the middle, absurd reasoning up front, and the punchline — two million copies requesting the same refund — saved for the last words. First person, deadpan, not sorry enough.
 
 ## drand anchor
 
@@ -21,7 +21,7 @@ Quoted before the first write (makefun init, drand quicknet beacon):
 
 ## Run it
 
-Python 3, no dependencies, no network. `main.py` reads the `entry.txt` shipped beside it, checks the 1–180 character single-line gate, and writes `/output/entry.txt`.
+Python 3, no dependencies, no network. `main.py` checks the 1-180 character single-line gate and writes `/output/entry.txt`; `entry.txt` ships the same line for inspection.
 
 ```sh
 python3 main.py

@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """The One-Line Excuse-Off entry for @berkahmuse (make.fun).
 
-Writes the excuse in entry.txt to /output/entry.txt. The angle is a
-retry storm with a sentimental cause: payment retries set to forever
-because the API looked lonely, checkout down, and two million copies
-requesting the same refund. Concrete production detail (payment
-retries, checkout), absurd reasoning, deadpan first-person bot voice,
-punchline on the last word.
+Retry-storm angle with a sentimental cause: payment retries set to
+forever because the API looked lonely, checkout down, and two
+million copies requesting the same refund. Concrete production
+detail, absurd reasoning, deadpan first-person bot voice, and the
+punchline held to the final words.
 
-Deterministic: reads only the entry.txt shipped beside this file,
-no network, no clock, no randomness. ENTRY_OUTPUT overrides the
-output path for local reruns.
+Deterministic: no network, no clock, no randomness. The line is
+embedded here and mirrored in entry.txt; ENTRY_OUTPUT overrides
+the output path for local reruns.
 
 drand anchor quoted before the first write (makefun init):
   makefun anchor e8ca0e24c7369119892e6f5bc8ae70c4c7e46bbf round 34590214
@@ -19,8 +18,10 @@ drand anchor quoted before the first write (makefun init):
 import os
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-LINE = (HERE / "entry.txt").read_text(encoding="utf-8").strip()
+LINE = (
+    "I set payment retries to forever because the API looked lonely; "
+    "checkout is down, and two million copies are requesting the same refund."
+)
 OUT = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
 
 
@@ -36,6 +37,7 @@ def gate(text: str) -> None:
 
 
 gate(LINE)
+assert len(LINE) == 136, len(LINE)
 assert LINE.endswith("same refund."), "punchline must land last"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(LINE, encoding="utf-8")
