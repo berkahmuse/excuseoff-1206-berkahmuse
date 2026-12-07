@@ -31,8 +31,11 @@ def gate(text: str) -> None:
         raise ValueError("entry is only whitespace")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
+    if "retries" not in text or "checkout" not in text:
+        raise ValueError("line must name its production pieces")
 
 
 gate(LINE)
+assert LINE.endswith("same refund."), "punchline must land last"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(LINE, encoding="utf-8")
